@@ -1,7 +1,7 @@
 # Build from the repository root: docker build -t solo-saas-catalog .
 # Only the files declared in service.yaml data.reads are baked in; nothing else from the repo.
 FROM python:3.12-slim
-COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
 
 # Dependencies come from uv.lock (--frozen), so every build installs the versions CI tested.
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 SAAS_CATALOG_API_HOST=0.0.0.0 SAAS_CATALOG_API_ENV=production \
